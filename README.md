@@ -109,6 +109,20 @@ veya Docker Compose ile (Traefik etiketleri `restoran.demo.dijifa.com` için haz
 docker compose up -d --build
 ```
 
+### Canlı ortam (restoran.demo.dijifa.com)
+
+Site, `5.10.220.78` üzerinde **Coolify v4 + Traefik v3.6** proxy'sine ek bir container
+olarak yayında. Bu kuruluma özel compose dosyası: [`deploy.coolify.yml`](deploy.coolify.yml)
+(Traefik label'ları Coolify düzeniyle birebir; Let's Encrypt sertifikası otomatik).
+
+Güncelleme:
+
+```bash
+cd /opt/musterek-restoran && git pull \
+  && docker build -t musterek-restoran:latest . \
+  && docker compose -f deploy.coolify.yml up -d --force-recreate
+```
+
 `nginx.conf` şunları içerir:
 
 - `/_astro/` hash’li varlıklar için 1 yıllık `immutable` önbellek

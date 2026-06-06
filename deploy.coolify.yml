@@ -1,0 +1,43 @@
+# ============================================================
+# CANLI DEPLOY — restoran.demo.dijifa.com
+# Sunucu: 5.10.220.78 (Coolify v4 + Traefik v3.6 = "coolify-proxy")
+#
+# Bu container, Coolify'ın mevcut Traefik proxy'sine "ek" olarak bağlanır:
+#   - coolify ağına katılır (Traefik bu ağda)
+#   - Coolify'ın label düzenini birebir kullanır (http/https entrypoint,
+#     letsencrypt certresolver, redirect-to-https + gzip middleware)
+#   - port YAYINLAMAZ; yönlendirmeyi tamamen Traefik yapar
+#
+# Sunucuda kullanım:
+#   git clone https://github.com/itugayk/musterek-restoran /opt/musterek-restoran
+#   docker build -t musterek-restoran:latest /opt/musterek-restoran
+#   docker compose -f /opt/musterek-restoran/deploy.coolify.yml up -d
+#
+# Güncelleme (yeni commit sonrası):
+#   cd /opt/musterek-restoran && git pull \
+#     && docker build -t musterek-restoran:latest . \
+#     && docker compose -f deploy.coolify.yml up -d --force-recreate
+# ============================================================
+services:
+  musterek-restoran:
+    image: musterek-restoran:latest
+    container_name: musterek-restoran
+    restart: unless-stopped
+    networks: [coolify]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - "traefik.http.middlewares.gzip.compress=true"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+      - "traefik.http.routers.http-0-musterek.entryPoints=http"
+      - "traefik.http.routers.http-0-musterek.rule=Host(`restoran.demo.dijifa.com`) && PathPrefix(`/`)"
+      - "traefik.http.routers.http-0-musterek.middlewares=redirect-to-https"
+      - "traefik.http.routers.https-0-musterek.entryPoints=https"
+      - "traefik.http.routers.https-0-musterek.rule=Host(`restoran.demo.dijifa.com`) && PathPrefix(`/`)"
+      - "traefik.http.routers.https-0-musterek.tls=true"
+      - "traefik.http.routers.https-0-musterek.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.https-0-musterek.middlewares=gzip"
+      - "traefik.http.services.musterek.loadbalancer.server.port=80"
+networks:
+  coolify:
+    external: true
