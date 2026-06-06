@@ -1,0 +1,17 @@
+services:
+  restoran:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: musterek-restoran:latest
+    container_name: musterek-restoran
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    # Traefik / reverse-proxy etiketleri (opsiyonel — restoran.demo.dijifa.com)
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.restoran.rule=Host(`restoran.demo.dijifa.com`)"
+      - "traefik.http.routers.restoran.entrypoints=websecure"
+      - "traefik.http.routers.restoran.tls.certresolver=le"
+      - "traefik.http.services.restoran.loadbalancer.server.port=80"

@@ -1,0 +1,102 @@
+---
+import { SITE, HOURS } from '../data/site';
+const feed = [
+  { src: '/images/insta-1.jpg', likes: 482, caption: 'Akşamın ilk servisi 🔥' },
+  { src: '/images/insta-2.jpg', likes: 391, caption: 'Mevsimin yeni tabağı' },
+  { src: '/images/insta-3.jpg', likes: 654, caption: 'Bakır detaylar' },
+  { src: '/images/insta-4.jpg', likes: 278, caption: 'Tatlı vakti' },
+  { src: '/images/insta-5.jpg', likes: 512, caption: 'Sofra hazır' },
+  { src: '/images/insta-6.jpg', likes: 423, caption: 'Mutfaktan' },
+];
+const mapSrc = 'https://maps.google.com/maps?q=Karak%C3%B6y%20Kemanke%C5%9F%20Caddesi%20%C4%B0stanbul&t=&z=15&ie=UTF8&iwloc=&output=embed';
+---
+<section id="konum" class="bg-ink-800 py-24 md:py-32">
+  <div class="container-x">
+    <!-- Konum + saatler -->
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <!-- Harita -->
+      <div class="relative overflow-hidden" data-img-reveal>
+        <div class="aspect-[4/3] w-full overflow-hidden border border-cream/10 lg:aspect-auto lg:h-full lg:min-h-[420px]">
+          <iframe
+            title="Müşterek konumu — Karaköy haritası"
+            src={mapSrc}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="h-full w-full [filter:grayscale(0.4)_invert(0.92)_hue-rotate(180deg)_contrast(0.9)]"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Bilgi -->
+      <div class="flex flex-col justify-center">
+        <span class="eyebrow" data-reveal>Bizi Ziyaret Edin</span>
+        <h2 class="mt-5 font-serif text-4xl font-light leading-tight text-cream md:text-5xl" data-reveal-line>
+          <span class="block">Karaköy’ün</span>
+          <span class="block italic text-copper-light">kıyısında.</span>
+        </h2>
+
+        <div class="mt-8 space-y-6" data-reveal>
+          <div class="flex gap-4">
+            <span class="mt-1 text-copper" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.5 7-11a7 7 0 10-14 0c0 4.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </span>
+            <div>
+              <p class="text-cream">{SITE.address}</p>
+              <a href={SITE.mapsUrl} target="_blank" rel="noopener" class="link-underline mt-1 inline-block text-sm text-copper">Yol tarifi al →</a>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <span class="mt-1 text-copper" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+            </span>
+            <div>
+              <a href={SITE.phoneHref} class="link-underline text-cream">{SITE.phone}</a>
+              <p class="mt-1 text-sm text-cream/50">{SITE.email}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saatler -->
+        <div class="mt-8 border-t border-cream/10 pt-6" data-reveal>
+          <h3 class="text-xs uppercase tracking-widest text-copper">Çalışma Saatleri</h3>
+          <ul class="mt-4 space-y-2.5">
+            {HOURS.map((h) => (
+              <li class="flex items-center justify-between border-b border-cream/5 pb-2 text-sm">
+                <span class="text-cream/65">{h.day}</span>
+                <span class={h.closed ? 'text-copper/70' : 'text-cream'}>{h.value}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instagram feed taklidi -->
+    <div class="mt-20">
+      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <div class="flex items-center gap-3" data-reveal>
+          <span class="flex h-11 w-11 items-center justify-center rounded-full border border-copper/50 font-serif text-lg italic text-copper">M</span>
+          <div>
+            <p class="font-serif text-xl text-cream">@musterek</p>
+            <p class="text-xs uppercase tracking-widest text-cream/45">Karaköy · İstanbul</p>
+          </div>
+        </div>
+        <a href={SITE.instagram} target="_blank" rel="noopener" class="btn-ghost" data-reveal>Takip Et</a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" data-reveal-stagger>
+        {feed.map((p) => (
+          <a href={SITE.instagram} target="_blank" rel="noopener" class="group relative block aspect-square overflow-hidden bg-ink-700" aria-label={`Instagram gönderisi: ${p.caption}`}>
+            <img src={p.src} alt={p.caption} loading="lazy" class="h-full w-full object-cover transition-transform duration-700 ease-lux group-hover:scale-110" />
+            <span class="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-ink-900/0 text-cream opacity-0 transition-all duration-400 group-hover:bg-ink-900/60 group-hover:opacity-100">
+              <span class="flex items-center gap-1.5 text-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C1 9 2.5 5.5 6 5.5c2 0 3.2 1.2 4 2.3.8-1.1 2-2.3 4-2.3 3.5 0 5 3.5 3.5 6.5C19 16.5 12 21 12 21z"/></svg>
+                {p.likes}
+              </span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,105 @@
+---
+import type { GalleryImage } from '../data/gallery';
+interface Props { images: GalleryImage[] }
+const { images } = Astro.props;
+---
+<div
+  data-gallery
+  class="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4"
+  data-reveal-stagger
+>
+  {images.map((img, i) => (
+    <button
+      type="button"
+      data-gallery-item
+      data-index={i}
+      class="group relative block w-full overflow-hidden break-inside-avoid bg-ink-700"
+      aria-label={`Büyüt: ${img.alt}`}
+    >
+      <img
+        src={img.src}
+        alt={img.alt}
+        loading="lazy"
+        class:list={[
+          'w-full object-cover transition-transform duration-[1.1s] ease-lux group-hover:scale-105',
+          img.span ? 'aspect-[4/3]' : 'aspect-[3/4]',
+        ]}
+      />
+      <span class="absolute inset-0 bg-ink-900/0 transition-colors duration-500 group-hover:bg-ink-900/30"></span>
+      <span class="absolute bottom-4 left-4 flex h-10 w-10 translate-y-3 items-center justify-center rounded-full border border-cream/40 text-cream opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 21l-4.3-4.3M11 18a7 7 0 100-14 7 7 0 000 14zM11 8v6M8 11h6"/></svg>
+      </span>
+    </button>
+  ))}
+</div>
+
+<!-- Lightbox -->
+<div
+  data-lightbox
+  class="fixed inset-0 z-[80] flex items-center justify-center bg-ink-900/95 opacity-0 [visibility:hidden] backdrop-blur-md transition-opacity duration-400"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Görsel görüntüleyici"
+>
+  <button data-lightbox-close class="absolute right-5 top-5 flex h-12 w-12 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:border-copper hover:text-copper" aria-label="Kapat">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button data-lightbox-prev class="absolute left-4 flex h-12 w-12 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:border-copper hover:text-copper md:left-8" aria-label="Önceki">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+  <button data-lightbox-next class="absolute right-4 flex h-12 w-12 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:border-copper hover:text-copper md:right-8" aria-label="Sonraki">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+
+  <figure class="mx-6 max-h-[82vh] max-w-5xl">
+    <img data-lightbox-img src="" alt="" class="max-h-[78vh] w-auto object-contain shadow-2xl" />
+    <figcaption data-lightbox-caption class="mt-4 text-center text-sm text-cream/60"></figcaption>
+  </figure>
+</div>
+
+<script>
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-gallery-item]'));
+  const box = document.querySelector<HTMLElement>('[data-lightbox]');
+  const imgEl = document.querySelector<HTMLImageElement>('[data-lightbox-img]');
+  const cap = document.querySelector<HTMLElement>('[data-lightbox-caption]');
+  let current = 0;
+
+  function show(i: number) {
+    if (!items.length) return;
+    current = (i + items.length) % items.length;
+    const src = items[current].querySelector('img')?.getAttribute('src') || '';
+    const alt = items[current].querySelector('img')?.getAttribute('alt') || '';
+    if (imgEl) { imgEl.src = src; imgEl.alt = alt; }
+    if (cap) cap.textContent = alt;
+  }
+  function open(i: number) {
+    show(i);
+    box?.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    (window as any).__lenis?.stop();
+  }
+  function close() {
+    box?.classList.remove('is-open');
+    document.body.style.overflow = '';
+    (window as any).__lenis?.start();
+  }
+
+  items.forEach((it, i) => it.addEventListener('click', () => open(i)));
+  document.querySelector('[data-lightbox-close]')?.addEventListener('click', close);
+  document.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(current + 1));
+  document.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => show(current - 1));
+  box?.addEventListener('click', (e) => { if (e.target === box) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!box?.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+</script>
+
+<style>
+  [data-lightbox].is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+</style>

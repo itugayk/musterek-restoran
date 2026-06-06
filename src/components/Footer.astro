@@ -1,0 +1,77 @@
+---
+import { NAV, SITE, HOURS } from '../data/site';
+const year = 2026;
+---
+
+<footer class="relative overflow-hidden border-t border-cream/10 bg-ink-900 pt-20">
+  <div class="bg-grain absolute inset-0 opacity-[0.03]"></div>
+
+  <div class="container-x relative">
+    <div class="grid gap-12 pb-16 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Marka -->
+      <div class="lg:col-span-1">
+        <a href="/" class="flex items-center gap-3">
+          <span class="flex h-11 w-11 items-center justify-center rounded-full border border-copper/60 font-serif text-xl italic text-copper">M</span>
+          <span class="font-serif text-3xl tracking-wide text-cream">{SITE.name}</span>
+        </a>
+        <p class="mt-5 max-w-xs text-sm leading-relaxed text-cream/55">
+          Anadolu’nun mevsimsel zenginliğini çağdaş bir sofrada buluşturan, Karaköy’ün
+          kalbinde sinematik bir akşam yemeği deneyimi.
+        </p>
+        <div class="mt-6 flex gap-3">
+          <a href={SITE.instagram} target="_blank" rel="noopener" aria-label="Instagram" class="flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 text-cream/70 transition-colors hover:border-copper hover:text-copper">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook" class="flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 text-cream/70 transition-colors hover:border-copper hover:text-copper">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H8v3h3v6h3v-6h2.5l.5-3H14V9z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Menü -->
+      <div>
+        <h4 class="text-xs uppercase tracking-widest text-copper">Keşfet</h4>
+        <ul class="mt-5 space-y-3">
+          {NAV.map((item) => (
+            <li>
+              <a href={item.href} class="link-underline text-sm text-cream/70 hover:text-cream">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- İletişim -->
+      <div>
+        <h4 class="text-xs uppercase tracking-widest text-copper">İletişim</h4>
+        <ul class="mt-5 space-y-4 text-sm text-cream/70">
+          <li>{SITE.address}</li>
+          <li><a href={SITE.phoneHref} class="link-underline hover:text-cream">{SITE.phone}</a></li>
+          <li><a href={`mailto:${SITE.email}`} class="link-underline hover:text-cream">{SITE.email}</a></li>
+        </ul>
+      </div>
+
+      <!-- Saatler -->
+      <div>
+        <h4 class="text-xs uppercase tracking-widest text-copper">Çalışma Saatleri</h4>
+        <ul class="mt-5 space-y-3 text-sm">
+          {HOURS.map((h) => (
+            <li class="flex justify-between gap-4 border-b border-cream/5 pb-2">
+              <span class="text-cream/60">{h.day}</span>
+              <span class={h.closed ? 'text-copper/70' : 'text-cream'}>{h.value}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center justify-between gap-4 border-t border-cream/10 py-8 text-xs text-cream/40 md:flex-row">
+      <p>© {year} {SITE.name}. Tüm hakları saklıdır.</p>
+      <p class="flex items-center gap-2">
+        Tasarım & geliştirme
+        <a href="#" class="text-copper hover:text-copper-light">Dijifa</a>
+        <span class="text-cream/20">·</span>
+        <span class="text-cream/30">{SITE.domain}</span>
+      </p>
+    </div>
+  </div>
+</footer>

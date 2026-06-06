@@ -1,0 +1,68 @@
+---
+import { SITE } from '../data/site';
+// Deterministik (rastgele görünümlü) QR-benzeri desen üret — tarama amaçlı değil, mock
+const N = 25;
+const M = 9; // modül boyutu (px)
+let seed = 987654321;
+const rnd = () => {
+  seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+  return (seed >> 16) & 1;
+};
+const inFinder = (r: number, c: number) =>
+  (r < 8 && c < 8) || (r < 8 && c >= N - 8) || (r >= N - 8 && c < 8);
+const cells: { x: number; y: number }[] = [];
+for (let r = 0; r < N; r++) {
+  for (let c = 0; c < N; c++) {
+    if (inFinder(r, c)) continue;
+    if (rnd()) cells.push({ x: c * M, y: r * M });
+  }
+}
+// Finder pattern çizimi (köşe kareleri)
+const finders = [
+  { x: 0, y: 0 },
+  { x: (N - 7) * M, y: 0 },
+  { x: 0, y: (N - 7) * M },
+];
+const size = N * M;
+---
+<section id="qr" class="bg-ink-900 py-24 md:py-28">
+  <div class="container-x">
+    <div class="surface relative mx-auto grid max-w-4xl items-center gap-10 overflow-hidden p-8 md:grid-cols-2 md:p-12">
+      <div class="bg-grain absolute inset-0 opacity-[0.03]"></div>
+      <!-- Metin -->
+      <div class="relative">
+        <span class="eyebrow" data-reveal>Temassız Menü</span>
+        <h2 class="mt-5 font-serif text-3xl font-light leading-tight text-cream md:text-4xl" data-reveal>
+          Menümüzü telefonunuzdan görüntüleyin
+        </h2>
+        <p class="mt-5 text-cream/60" data-reveal>
+          Masanızdaki kodu okutarak güncel mevsim menüsüne, alerjen bilgilerine ve şefin
+          günlük önerilerine anında ulaşın.
+        </p>
+        <ul class="mt-7 space-y-3 text-sm text-cream/70" data-reveal-stagger>
+          <li class="flex items-center gap-3"><span class="text-copper">✓</span> Her zaman güncel fiyatlar</li>
+          <li class="flex items-center gap-3"><span class="text-copper">✓</span> Detaylı alerjen & diyet filtreleri</li>
+          <li class="flex items-center gap-3"><span class="text-copper">✓</span> Türkçe & İngilizce</li>
+        </ul>
+      </div>
+
+      <!-- QR kart -->
+      <div class="relative flex flex-col items-center" data-reveal>
+        <div class="rounded-2xl bg-cream p-6 shadow-2xl">
+          <svg width="200" height="200" viewBox={`0 0 ${size} ${size}`} role="img" aria-label="QR kod (demo)">
+            <rect width={size} height={size} fill="#f5f1e8" />
+            {cells.map((c) => <rect x={c.x} y={c.y} width={M} height={M} fill="#1a1a1a" rx="1" />)}
+            {finders.map((f) => (
+              <g transform={`translate(${f.x} ${f.y})`}>
+                <rect width={7 * M} height={7 * M} fill="#1a1a1a" rx="3" />
+                <rect x={M} y={M} width={5 * M} height={5 * M} fill="#f5f1e8" rx="2" />
+                <rect x={2 * M} y={2 * M} width={3 * M} height={3 * M} fill="#b08d57" rx="1.5" />
+              </g>
+            ))}
+          </svg>
+        </div>
+        <p class="mt-4 text-center text-xs uppercase tracking-widest text-cream/40">{SITE.domain}/menu</p>
+      </div>
+    </div>
+  </div>
+</section>

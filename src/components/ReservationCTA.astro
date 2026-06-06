@@ -1,0 +1,35 @@
+---
+import ReservationForm from './ReservationForm.astro';
+---
+<section id="rezervasyon" class="relative overflow-hidden bg-ink-900 py-24 md:py-32" data-parallax-wrap>
+  <!-- Arka plan görseli -->
+  <div class="absolute inset-0 opacity-25">
+    <img data-parallax="0.12" src="/images/reservation-bg.jpg" alt="" aria-hidden="true" class="h-[120%] w-full -translate-y-[8%] object-cover" loading="lazy" />
+  </div>
+  <div class="absolute inset-0 bg-gradient-to-b from-ink-900 via-ink-900/85 to-ink-900"></div>
+
+  <div class="container-x relative grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <!-- Sol metin -->
+    <div>
+      <span class="eyebrow" data-reveal>Rezervasyon</span>
+      <h2 class="mt-6 font-serif text-4xl font-light leading-[1.05] text-cream md:text-5xl lg:text-6xl" data-reveal-line>
+        <span class="block">Bir akşamı</span>
+        <span class="block italic text-copper-light">birlikte kuralım.</span>
+      </h2>
+      <p class="mt-6 max-w-md text-cream/65" data-reveal>
+        Birkaç adımda masanızı ayırtın. Özel günler, büyük gruplar veya tam menü deneyimi için
+        ekibimiz size yardımcı olmaktan mutluluk duyar.
+      </p>
+      <ul class="mt-8 space-y-4 text-sm text-cream/70" data-reveal-stagger>
+        <li class="flex items-center gap-3"><span class="text-copper">—</span> Anlık onay, telefonla teyit</li>
+        <li class="flex items-center gap-3"><span class="text-copper">—</span> 8 kişiden büyük gruplar için özel menü</li>
+        <li class="flex items-center gap-3"><span class="text-copper">—</span> Diyet & alerji tercihleriniz not edilir</li>
+      </ul>
+    </div>
+
+    <!-- Form -->
+    <div data-reveal>
+      <ReservationForm />
+    </div>
+  </div>
+</section>

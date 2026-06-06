@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE, HOURS } from '../data/site';
+const mapSrc = 'https://maps.google.com/maps?q=Karak%C3%B6y%20Kemanke%C5%9F%20Caddesi%20%C4%B0stanbul&t=&z=15&ie=UTF8&iwloc=&output=embed';
+const cards = [
+  { label: 'Adres', value: SITE.address, href: SITE.mapsUrl, cta: 'Haritada aç', icon: 'M12 21s7-6.5 7-11a7 7 0 10-14 0c0 4.5 7 11 7 11z|10|2.5' },
+  { label: 'Telefon', value: SITE.phone, href: SITE.phoneHref, cta: 'Ara', icon: 'phone' },
+  { label: 'E-posta', value: SITE.email, href: `mailto:${SITE.email}`, cta: 'Yaz', icon: 'mail' },
+];
+---
+<BaseLayout title="İletişim" description="Müşterek ile iletişime geçin: adres, telefon, e-posta ve mesaj formu. Karaköy, İstanbul.">
+  <PageHero
+    eyebrow="Bize Ulaşın"
+    title="İletişim"
+    subtitle="Sorularınız, iş birlikleri ve özel etkinlikler için buradayız."
+    image="/images/gallery-3.jpg"
+  />
+
+  <!-- İletişim kartları -->
+  <section class="bg-ink-800 py-20 md:py-24">
+    <div class="container-x">
+      <div class="grid gap-px overflow-hidden border border-cream/10 bg-cream/10 md:grid-cols-3" data-reveal-stagger>
+        {cards.map((c) => (
+          <div class="flex flex-col bg-ink-900 p-8">
+            <span class="flex h-12 w-12 items-center justify-center rounded-full border border-copper/40 text-copper">
+              {c.icon === 'phone' ? (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+              ) : c.icon === 'mail' ? (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              ) : (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.5 7-11a7 7 0 10-14 0c0 4.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              )}
+            </span>
+            <h3 class="mt-6 text-xs uppercase tracking-widest text-copper">{c.label}</h3>
+            <p class="mt-2 flex-1 text-cream/80">{c.value}</p>
+            <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="link-underline mt-4 inline-block self-start text-sm text-copper">{c.cta} →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Form + Saatler -->
+  <section class="bg-ink-900 py-20 md:py-28">
+    <div class="container-x grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+      <!-- Form -->
+      <div data-reveal>
+        <h2 class="font-serif text-3xl font-light text-cream md:text-4xl">Bize mesaj bırakın</h2>
+        <p class="mt-3 text-cream/60">En kısa sürede dönüş yapacağız.</p>
+
+        <form data-contact class="mt-8 grid gap-5 sm:grid-cols-2" novalidate>
+          <div>
+            <label class="resform-label" for="cName">Ad Soyad *</label>
+            <input id="cName" name="name" type="text" class="resform-input" placeholder="Adınız" />
+            <p data-cerror="name" class="resform-error"></p>
+          </div>
+          <div>
+            <label class="resform-label" for="cEmail">E-posta *</label>
+            <input id="cEmail" name="email" type="email" class="resform-input" placeholder="ornek@eposta.com" />
+            <p data-cerror="email" class="resform-error"></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="resform-label" for="cSubject">Konu</label>
+            <input id="cSubject" name="subject" type="text" class="resform-input" placeholder="Konu" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="resform-label" for="cMessage">Mesajınız *</label>
+            <textarea id="cMessage" name="message" rows="5" class="resform-input resize-none" placeholder="Mesajınızı yazın…"></textarea>
+            <p data-cerror="message" class="resform-error"></p>
+          </div>
+          <div class="sm:col-span-2 flex items-center justify-between gap-4">
+            <button type="submit" class="btn-solid">Gönder</button>
+            <p data-csuccess class="hidden text-sm text-copper">Teşekkürler! Mesajınız alındı. (Demo)</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Saatler + sosyal -->
+      <aside class="space-y-10" data-reveal>
+        <div>
+          <h3 class="text-xs uppercase tracking-widest text-copper">Çalışma Saatleri</h3>
+          <ul class="mt-4 space-y-2.5">
+            {HOURS.map((h) => (
+              <li class="flex items-center justify-between border-b border-cream/5 pb-2 text-sm">
+                <span class="text-cream/65">{h.day}</span>
+                <span class={h.closed ? 'text-copper/70' : 'text-cream'}>{h.value}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs uppercase tracking-widest text-copper">Sosyal</h3>
+          <div class="mt-4 flex gap-3">
+            <a href={SITE.instagram} target="_blank" rel="noopener" aria-label="Instagram" class="flex h-11 w-11 items-center justify-center rounded-full border border-cream/15 text-cream/70 transition-colors hover:border-copper hover:text-copper">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook" class="flex h-11 w-11 items-center justify-center rounded-full border border-cream/15 text-cream/70 transition-colors hover:border-copper hover:text-copper">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H8v3h3v6h3v-6h2.5l.5-3H14V9z"/></svg>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Harita -->
+  <section class="bg-ink-800 pb-20">
+    <div class="container-x">
+      <div class="aspect-[21/9] w-full overflow-hidden border border-cream/10" data-reveal>
+        <iframe
+          title="Müşterek konumu — Karaköy haritası"
+          src={mapSrc}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="h-full w-full [filter:grayscale(0.4)_invert(0.92)_hue-rotate(180deg)_contrast(0.9)]"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  if (form) {
+    const setErr = (k: string, m: string) => {
+      const el = form.querySelector<HTMLElement>(`[data-cerror="${k}"]`);
+      if (el) el.textContent = m;
+    };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = true;
+      const name = form.elements.namedItem('name') as HTMLInputElement;
+      const email = form.elements.namedItem('email') as HTMLInputElement;
+      const msg = form.elements.namedItem('message') as HTMLTextAreaElement;
+      if (!name.value.trim()) { setErr('name', 'Adınızı girin.'); name.classList.add('is-error'); ok = false; } else { setErr('name', ''); name.classList.remove('is-error'); }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) { setErr('email', 'Geçerli bir e-posta girin.'); email.classList.add('is-error'); ok = false; } else { setErr('email', ''); email.classList.remove('is-error'); }
+      if (msg.value.trim().length < 10) { setErr('message', 'Lütfen biraz daha açıklayın (en az 10 karakter).'); msg.classList.add('is-error'); ok = false; } else { setErr('message', ''); msg.classList.remove('is-error'); }
+      if (!ok) return;
+      form.reset();
+      document.querySelector('[data-csuccess]')?.classList.remove('hidden');
+    });
+  }
+</script>

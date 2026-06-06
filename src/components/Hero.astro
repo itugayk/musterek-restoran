@@ -1,0 +1,70 @@
+---
+import { SITE } from '../data/site';
+---
+<section data-hero class="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-ink-900">
+  <!-- Sinematik arka plan görseli + yavaş zoom -->
+  <div data-hero-img class="absolute inset-0 will-change-transform">
+    <img
+      src="/images/hero.jpg"
+      alt="Müşterek'te özenle hazırlanmış bir akşam yemeği sofrası"
+      class="h-full w-full animate-slow-zoom object-cover"
+      fetchpriority="high"
+    />
+  </div>
+
+  <!-- Sinematik koyulaştırma katmanları -->
+  <div class="absolute inset-0 bg-gradient-to-b from-ink-900/70 via-ink-900/30 to-ink-900"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-ink-900 via-transparent to-ink-900/40"></div>
+  <div class="bg-grain absolute inset-0 opacity-[0.05] mix-blend-overlay"></div>
+
+  <!-- İçerik -->
+  <div class="container-x relative flex h-full flex-col justify-center pt-20">
+    <div data-hero-meta class="eyebrow mb-6 translate-y-4 opacity-0">Karaköy · İstanbul · {SITE.founded}’ten beri</div>
+
+    <h1 class="font-serif font-light text-cream text-shadow-cinematic">
+      <span data-hero-line class="block overflow-hidden">
+        <span class="block text-[18vw] leading-[0.85] md:text-[13vw] lg:text-[11rem]">Müşterek</span>
+      </span>
+    </h1>
+
+    <div data-hero-line class="mt-4 block max-w-xl overflow-hidden">
+      <span class="block font-serif text-2xl font-light italic text-copper-light md:text-3xl">
+        modern Anadolu mutfağı
+      </span>
+    </div>
+
+    <p data-hero-meta class="mt-7 max-w-md translate-y-4 text-sm leading-relaxed text-cream/70 opacity-0 md:text-base">
+      Topraktan sofraya; mevsimin en taze ürünleri, şefin imzasıyla yeniden yorumlanıyor.
+      Bir akşamı paylaşmaya davetlisiniz.
+    </p>
+
+    <div data-hero-meta class="mt-10 flex translate-y-4 flex-wrap items-center gap-4 opacity-0">
+      <a href="/rezervasyon" class="btn-solid">Masa Ayırt</a>
+      <a href="/menu" class="btn-outline">Menüyü Gör</a>
+    </div>
+  </div>
+
+  <!-- Scroll göstergesi -->
+  <a
+    href="#felsefe"
+    data-hero-meta
+    class="absolute bottom-8 left-1/2 flex -translate-x-1/2 translate-y-4 flex-col items-center gap-3 text-cream/60 opacity-0 transition-colors hover:text-copper"
+    aria-label="Aşağı kaydır"
+  >
+    <span class="text-[0.6rem] uppercase tracking-widest">Kaydır</span>
+    <span class="relative flex h-12 w-px overflow-hidden bg-cream/20">
+      <span class="scroll-dot absolute left-0 top-0 h-1/2 w-full bg-copper"></span>
+    </span>
+  </a>
+
+  <style>
+    .scroll-dot { animation: scrollDot 2.2s cubic-bezier(0.16,1,0.3,1) infinite; }
+    @keyframes scrollDot {
+      0% { transform: translateY(-100%); }
+      50% { transform: translateY(100%); }
+      50.01% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+    @media (prefers-reduced-motion: reduce) { .scroll-dot { animation: none; } }
+  </style>
+</section>

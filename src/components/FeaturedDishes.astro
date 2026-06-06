@@ -1,0 +1,80 @@
+---
+import { FEATURED, priceFmt } from '../data/menu';
+import DishTags from './DishTags.astro';
+import ChefBadge from './ChefBadge.astro';
+---
+<section
+  data-horizontal
+  class="relative overflow-hidden bg-ink-900 py-20 lg:h-[100svh] lg:py-0"
+  aria-label="Öne çıkan tabaklar"
+>
+  <div class="flex h-full flex-col justify-center">
+    <!-- Yatay raylı içerik -->
+    <div
+      data-horizontal-track
+      class="flex items-stretch gap-6 overflow-x-auto px-6 pb-6 [scrollbar-width:none] md:px-10 lg:overflow-visible lg:px-16 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+    >
+      <!-- Giriş paneli -->
+      <div class="flex w-[82vw] flex-shrink-0 flex-col justify-center sm:w-[420px] lg:w-[34vw]">
+        <span class="eyebrow">İmza Tabaklar</span>
+        <h2 class="mt-6 font-serif text-5xl font-light leading-[1.02] text-cream lg:text-6xl">
+          Sezonun<br /><span class="italic text-copper-light">favorileri</span>
+        </h2>
+        <p class="mt-6 max-w-sm text-cream/65">
+          Şefin bu sezon öne çıkardığı tabaklar. Her biri tek porsiyon, her biri ayrı bir hikâye.
+          Yana doğru kaydırarak keşfedin.
+        </p>
+        <div class="mt-8 hidden items-center gap-3 text-copper lg:flex">
+          <span class="text-xs uppercase tracking-widest">Kaydır</span>
+          <svg width="48" height="10" viewBox="0 0 48 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 5h46m0 0L42 1m4 4l-4 4"/></svg>
+        </div>
+      </div>
+
+      <!-- Tabak kartları -->
+      {FEATURED.map((d, i) => (
+        <article class="group relative flex w-[78vw] flex-shrink-0 flex-col sm:w-[360px] lg:w-[30vw] lg:max-w-[440px]">
+          <div class="relative aspect-[3/4] overflow-hidden bg-ink-700">
+            <img
+              src={d.image}
+              alt={d.name}
+              class="h-full w-full object-cover transition-transform duration-[1.2s] ease-lux group-hover:scale-105"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/10 to-transparent"></div>
+            <span class="absolute left-5 top-5 font-serif text-sm text-copper/80">{String(i + 1).padStart(2, '0')}</span>
+            {d.chef && <ChefBadge class="absolute right-4 top-4" />}
+
+            <!-- Hover detayı -->
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <span class="text-[0.65rem] uppercase tracking-widest text-copper-light">{d.tr}</span>
+              <h3 class="mt-2 font-serif text-2xl text-cream">{d.name}</h3>
+              <div class="grid grid-rows-[0fr] transition-all duration-500 ease-lux group-hover:grid-rows-[1fr]">
+                <div class="overflow-hidden">
+                  <div class="flex items-center justify-between pt-4">
+                    <DishTags tags={d.tags} />
+                    <span class="font-serif text-xl text-copper">{priceFmt(d.price)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <!-- Kapanış paneli -->
+      <div class="flex w-[60vw] flex-shrink-0 flex-col justify-center sm:w-[300px]">
+        <p class="font-serif text-3xl font-light italic leading-snug text-cream/80">
+          Daha fazlası<br />menümüzde sizi bekliyor.
+        </p>
+        <a href="/menu" class="btn-ghost mt-7 self-start">Tüm Menü</a>
+      </div>
+    </div>
+
+    <!-- İlerleme çubuğu -->
+    <div class="container-x mt-10 hidden lg:block">
+      <div class="h-px w-full bg-cream/10">
+        <div data-horizontal-progress class="h-px w-full origin-left scale-x-0 bg-copper"></div>
+      </div>
+    </div>
+  </div>
+</section>

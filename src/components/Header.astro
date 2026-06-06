@@ -1,0 +1,146 @@
+---
+import { NAV, SITE } from '../data/site';
+interface Props { transparent?: boolean }
+const { transparent = true } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header
+  data-header
+  class:list={[
+    'fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-lux',
+    transparent ? 'header--transparent' : 'is-scrolled',
+  ]}
+>
+  <div class="container-x flex items-center justify-between py-5 transition-all duration-500">
+    <!-- Logo -->
+    <a href="/" class="group flex items-center gap-3" aria-label={`${SITE.name} ana sayfa`}>
+      <span class="flex h-10 w-10 items-center justify-center rounded-full border border-copper/60 font-serif text-xl italic text-copper transition-colors group-hover:bg-copper group-hover:text-ink-900">M</span>
+      <span class="flex flex-col leading-none">
+        <span class="font-serif text-2xl tracking-wide text-cream">{SITE.name}</span>
+        <span class="mt-0.5 font-sans text-[0.6rem] uppercase tracking-widest text-copper/80">{SITE.tagline}</span>
+      </span>
+    </a>
+
+    <!-- Masaüstü menü -->
+    <nav class="hidden items-center gap-9 lg:flex" aria-label="Ana menü">
+      {NAV.filter((n) => n.href !== '/rezervasyon').map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'link-underline font-sans text-xs uppercase tracking-title transition-colors',
+            isActive(item.href) ? 'text-copper' : 'text-cream/80 hover:text-cream',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a href="/rezervasyon" class="btn-ghost hidden lg:inline-flex">Rezervasyon</a>
+
+      <!-- Mobil menü butonu -->
+      <button
+        data-menu-toggle
+        class="relative z-50 flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
+        aria-label="Menüyü aç/kapat"
+        aria-expanded="false"
+      >
+        <span class="block h-px w-7 bg-cream transition-all duration-300"></span>
+        <span class="block h-px w-7 bg-cream transition-all duration-300"></span>
+      </button>
+    </div>
+  </div>
+  <div class="header-line h-px w-full origin-left scale-x-0 bg-gradient-to-r from-transparent via-copper/40 to-transparent transition-transform duration-500"></div>
+</header>
+
+<!-- Mobil tam ekran menü -->
+<div
+  data-mobile-menu
+  class="fixed inset-0 z-40 flex translate-y-[-100%] flex-col bg-ink-900 transition-transform duration-700 ease-lux lg:hidden"
+>
+  <div class="bg-grain absolute inset-0 opacity-[0.04]"></div>
+  <nav class="relative flex flex-1 flex-col items-center justify-center gap-2" aria-label="Mobil menü">
+    {NAV.map((item, i) => (
+      <a
+        href={item.href}
+        data-mobile-link
+        style={`--i:${i}`}
+        class:list={[
+          'font-serif text-4xl transition-colors',
+          isActive(item.href) ? 'text-copper' : 'text-cream hover:text-copper',
+        ]}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+  <div class="relative border-t border-cream/10 px-8 py-8 text-center">
+    <a href={SITE.phoneHref} class="block font-serif text-2xl text-copper">{SITE.phone}</a>
+    <p class="mt-2 text-xs uppercase tracking-widest text-cream/50">{SITE.address}</p>
+  </div>
+</div>
+
+<style>
+  [data-header].header--transparent {
+    background: transparent;
+  }
+  [data-header].is-scrolled {
+    background: rgba(18, 18, 18, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  [data-header].is-scrolled .container-x {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+  }
+  [data-header].is-scrolled .header-line {
+    transform: scaleX(1);
+  }
+  /* Hamburger -> X */
+  [data-menu-toggle].is-open span:nth-child(1) {
+    transform: translateY(3px) rotate(45deg);
+  }
+  [data-menu-toggle].is-open span:nth-child(2) {
+    transform: translateY(-3px) rotate(-45deg);
+  }
+  [data-mobile-menu].is-open {
+    transform: translateY(0);
+  }
+  [data-mobile-link] {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  [data-mobile-menu].is-open [data-mobile-link] {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(0.25s + var(--i) * 0.07s);
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const menu = document.querySelector('[data-mobile-menu]');
+  const links = document.querySelectorAll('[data-mobile-link]');
+
+  function setOpen(open: boolean) {
+    toggle?.classList.toggle('is-open', open);
+    menu?.classList.toggle('is-open', open);
+    toggle?.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    const lenis = (window as any).__lenis;
+    if (lenis) open ? lenis.stop() : lenis.start();
+  }
+
+  toggle?.addEventListener('click', () => {
+    const open = !menu?.classList.contains('is-open');
+    setOpen(open);
+  });
+  links.forEach((l) => l.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+</script>

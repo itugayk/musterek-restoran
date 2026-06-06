@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Sayfa Bulunamadı" transparentHeader={true}>
+  <section class="relative flex min-h-[100svh] items-center overflow-hidden bg-ink-900">
+    <div class="absolute inset-0 opacity-25">
+      <img src="/images/gallery-3.jpg" alt="" aria-hidden="true" class="h-full w-full object-cover" />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-b from-ink-900/70 to-ink-900"></div>
+    <div class="container-x relative text-center">
+      <p class="font-serif text-[28vw] leading-none text-copper/20 md:text-[16rem]">404</p>
+      <h1 class="-mt-8 font-serif text-4xl font-light text-cream md:text-5xl">Bu masa ayrılmış görünüyor</h1>
+      <p class="mx-auto mt-4 max-w-md text-cream/60">Aradığınız sayfayı bulamadık. Sizi sofranın baş köşesine geri götürelim.</p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a href="/" class="btn-solid">Ana Sayfa</a>
+        <a href="/menu" class="btn-outline">Menü</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

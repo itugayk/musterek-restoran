@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import MenuList from '../components/MenuList.astro';
+import QRMenu from '../components/QRMenu.astro';
+import { MENU, SEASON, TAG_META, type Tag } from '../data/menu';
+const legend = Object.entries(TAG_META) as [Tag, (typeof TAG_META)[Tag]][];
+---
+<BaseLayout title="Menü" description="Müşterek’in mevsimsel menüsü: başlangıçlar, ara sıcaklar, şefin imza ana tabakları ve tatlılar. Alerjen ve diyet bilgileriyle.">
+  <PageHero
+    eyebrow={SEASON}
+    title="Menü"
+    subtitle="Mevsimin getirdikleriyle hazırlanan, paylaşmak için tasarlanmış bir sofra."
+    image="/images/menu-feature.jpg"
+  />
+
+  <!-- Kategori navigasyonu -->
+  <nav class="sticky top-0 z-30 border-b border-cream/10 bg-ink-900/85 backdrop-blur-md" aria-label="Menü kategorileri">
+    <div class="container-x flex items-center gap-6 overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {MENU.map((c) => (
+        <a href={`#${c.id}`} class="whitespace-nowrap text-xs uppercase tracking-title text-cream/60 transition-colors hover:text-copper">{c.title}</a>
+      ))}
+      <a href="#qr" class="ml-auto whitespace-nowrap text-xs uppercase tracking-title text-copper">QR Menü</a>
+    </div>
+  </nav>
+
+  <section class="bg-ink-800 py-20 md:py-28">
+    <div class="container-x">
+      <!-- Lejant -->
+      <ul class="mb-16 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-cream/10 pb-8" data-reveal>
+        <li class="text-xs uppercase tracking-widest text-copper">Lejant</li>
+        {legend.map(([key, meta]) => (
+          <li class="flex items-center gap-2 text-xs text-cream/55">
+            <span class="inline-flex h-6 min-w-6 items-center justify-center rounded-full border border-copper/30 px-1.5 text-copper-light" aria-hidden="true">{meta.icon}</span>
+            {meta.label}
+          </li>
+        ))}
+      </ul>
+
+      <div class="space-y-20">
+        {MENU.map((c) => <MenuList category={c} />)}
+      </div>
+
+      <p class="mt-16 border-t border-cream/10 pt-8 text-center text-xs text-cream/40">
+        Fiyatlarımıza KDV dahildir. Menümüz mevsime ve günlük taze ürünlere göre değişebilir.
+        Alerjenler hakkında detaylı bilgi için lütfen servis ekibimize danışın.
+      </p>
+
+      <div class="mt-10 text-center">
+        <a href="/rezervasyon" class="btn-solid">Masa Ayırt</a>
+      </div>
+    </div>
+  </section>
+
+  <QRMenu />
+</BaseLayout>

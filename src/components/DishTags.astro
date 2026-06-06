@@ -1,0 +1,16 @@
+---
+import { TAG_META, type Tag } from '../data/menu';
+interface Props { tags: Tag[]; class?: string }
+const { tags, class: cls = '' } = Astro.props;
+---
+<ul class:list={['flex flex-wrap items-center gap-1.5', cls]} aria-label="Diyet ve alerjen bilgisi">
+  {tags.map((t) => (
+    <li
+      class="inline-flex h-6 min-w-6 items-center justify-center gap-1 rounded-full border border-copper/30 bg-ink-900/40 px-1.5 text-[0.62rem] font-medium uppercase tracking-wide text-copper-light"
+      title={TAG_META[t].title}
+    >
+      <span aria-hidden="true">{TAG_META[t].icon}</span>
+      <span class="sr-only">{TAG_META[t].title}</span>
+    </li>
+  ))}
+</ul>

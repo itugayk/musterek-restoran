@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ChefPhilosophy from '../components/ChefPhilosophy.astro';
+import FeaturedDishes from '../components/FeaturedDishes.astro';
+import MenuPreview from '../components/MenuPreview.astro';
+import Gallery from '../components/Gallery.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ReservationCTA from '../components/ReservationCTA.astro';
+import LocationInstagram from '../components/LocationInstagram.astro';
+import { GALLERY } from '../data/gallery';
+
+const homeGallery = GALLERY.slice(0, 8);
+---
+<BaseLayout transparentHeader={true}>
+  <Hero />
+  <ChefPhilosophy />
+  <FeaturedDishes />
+  <MenuPreview />
+
+  <!-- Atmosfer galerisi -->
+  <section class="bg-ink-900 py-24 md:py-32">
+    <div class="container-x">
+      <div class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+        <SectionHeading eyebrow="Atmosfer" title="Mekânın<br/><span class='italic text-copper-light'>ruhu</span>" />
+        <a href="/galeri" class="btn-ghost" data-reveal>Tüm Galeri</a>
+      </div>
+      <div class="mt-14">
+        <Gallery images={homeGallery} />
+      </div>
+    </div>
+  </section>
+
+  <ReservationCTA />
+  <LocationInstagram />
+</BaseLayout>

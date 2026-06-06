@@ -1,0 +1,75 @@
+---
+import { SITE } from '../data/site';
+const stats = [
+  { value: 2014, label: 'Kuruluş', suffix: '', plain: true },
+  { value: 38, label: 'Mevsimsel tabak', suffix: '', plain: false },
+  { value: 12, label: 'Yerel üretici', suffix: '', plain: false },
+];
+---
+<section id="felsefe" class="relative overflow-hidden bg-ink-800 py-24 md:py-32" data-parallax-wrap>
+  <div class="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+    <!-- Görsel + parallax -->
+    <div class="relative">
+      <div class="relative aspect-[4/5] overflow-hidden" data-img-reveal>
+        <img
+          data-parallax="0.18"
+          src="/images/philosophy.jpg"
+          alt="Şef mutfakta bir tabağı özenle hazırlarken"
+          class="absolute inset-0 h-[120%] w-full -translate-y-[8%] object-cover"
+          loading="lazy"
+        />
+      </div>
+      <!-- Bakır çerçeve aksanı -->
+      <div class="pointer-events-none absolute -bottom-5 -right-5 -z-0 h-2/3 w-2/3 border border-copper/40"></div>
+      <!-- Kuruluş rozeti -->
+      <div class="absolute -bottom-8 left-6 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-copper text-ink-900 shadow-xl md:left-10" data-reveal>
+        <span class="font-serif text-3xl leading-none"><span data-counter="2014" data-counter-plain data-counter-duration="2.4">0</span></span>
+        <span class="mt-1 text-[0.55rem] uppercase tracking-widest">Kuruluş</span>
+      </div>
+    </div>
+
+    <!-- Metin -->
+    <div>
+      <span class="eyebrow" data-reveal>Şefin Felsefesi</span>
+      <h2 class="mt-6 font-serif text-4xl font-light leading-[1.08] text-cream md:text-5xl" data-reveal-line>
+        <span class="block">Toprağa saygı,</span>
+        <span class="block italic text-copper-light">sofraya zarafet.</span>
+      </h2>
+
+      <div class="mt-8 space-y-5 text-cream/70" data-reveal data-reveal-delay="0.1">
+        <p class="leading-relaxed">
+          Müşterek’te yemek, paylaşmanın en eski biçimidir. Anadolu’nun unutulmaya yüz tutmuş
+          tariflerini, mevsimin getirdiği en taze ürünlerle ve çağdaş bir teknikle yeniden yorumluyoruz.
+        </p>
+        <p class="leading-relaxed">
+          Her sabah pazardan seçilen sebzeler, küçük üreticilerden gelen peynirler ve günlük yakalanan
+          balıklar… Tabağa giden her şey, geldiği toprağın hikâyesini taşır.
+        </p>
+      </div>
+
+      <blockquote class="mt-8 border-l-2 border-copper pl-6" data-reveal data-reveal-delay="0.15">
+        <p class="font-serif text-2xl font-light italic leading-snug text-cream">
+          “İyi bir tabak, hafızada bıraktığı izle ölçülür.”
+        </p>
+      </blockquote>
+
+      <!-- İmza -->
+      <div class="mt-8 flex items-center gap-4" data-reveal data-reveal-delay="0.2">
+        <span class="font-serif text-3xl italic text-copper">Deniz Aksoy</span>
+        <span class="text-xs uppercase tracking-widest text-cream/50">Kurucu Şef</span>
+      </div>
+
+      <!-- Sayaçlar -->
+      <dl class="mt-12 grid grid-cols-3 gap-6 border-t border-cream/10 pt-8" data-reveal-stagger>
+        {stats.map((s) => (
+          <div>
+            <dt class="font-serif text-4xl text-copper md:text-5xl">
+              <span data-counter={String(s.value)} data-counter-plain={s.plain ? '' : undefined} data-counter-duration="2.2">0</span>{s.suffix}
+            </dt>
+            <dd class="mt-2 text-xs uppercase tracking-widest text-cream/50">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

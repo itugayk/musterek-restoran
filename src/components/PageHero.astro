@@ -1,0 +1,30 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  image: string;
+}
+const { eyebrow, title, subtitle, image } = Astro.props;
+---
+<section data-hero class="relative flex h-[62vh] min-h-[420px] items-end overflow-hidden bg-ink-900">
+  <div data-hero-img class="absolute inset-0">
+    <img src={image} alt="" aria-hidden="true" class="h-full w-full animate-slow-zoom object-cover" />
+  </div>
+  <div class="absolute inset-0 bg-gradient-to-b from-ink-900/60 via-ink-900/40 to-ink-900"></div>
+  <div class="bg-grain absolute inset-0 opacity-[0.05] mix-blend-overlay"></div>
+
+  <div class="container-x relative pb-16">
+    {eyebrow && (
+      <div data-hero-meta class="eyebrow mb-5 translate-y-4 opacity-0">{eyebrow}</div>
+    )}
+    <h1 class="font-serif font-light text-cream text-shadow-cinematic">
+      <span data-hero-line class="block overflow-hidden">
+        <span class="block text-6xl leading-[0.95] md:text-7xl lg:text-8xl">{title}</span>
+      </span>
+    </h1>
+    {subtitle && (
+      <p data-hero-meta class="mt-5 max-w-xl translate-y-4 text-cream/70 opacity-0">{subtitle}</p>
+    )}
+  </div>
+</section>

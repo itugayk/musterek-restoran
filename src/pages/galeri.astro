@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Gallery from '../components/Gallery.astro';
+import { GALLERY } from '../data/gallery';
+---
+<BaseLayout title="Galeri" description="Müşterek’ten kareler: tabaklar, mekânın atmosferi ve mutfaktan anlar. Karaköy’de modern Anadolu mutfağı.">
+  <PageHero
+    eyebrow="Kareler"
+    title="Galeri"
+    subtitle="Tabaklarımızdan, mekânımızdan ve mutfağımızdan anlar."
+    image="/images/gallery-1.jpg"
+  />
+
+  <section class="bg-ink-800 py-20 md:py-28">
+    <div class="container-x">
+      <Gallery images={GALLERY} />
+    </div>
+  </section>
+
+  <section class="border-t border-cream/10 bg-ink-900 py-20 text-center">
+    <div class="container-x">
+      <h2 class="font-serif text-3xl font-light text-cream md:text-4xl" data-reveal>Geri kalanını yerinde görün.</h2>
+      <a href="/rezervasyon" class="btn-solid mt-8" data-reveal>Rezervasyon Yap</a>
+    </div>
+  </section>
+</BaseLayout>

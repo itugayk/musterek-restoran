@@ -1,0 +1,90 @@
+---
+import '@fontsource/cormorant-garamond/300.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/inter/300.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  transparentHeader?: boolean;
+}
+
+const {
+  title,
+  description = 'Karaköy’de modern Anadolu mutfağı. Mevsimsel tabaklar, şefin imzası ve sinematik bir akşam yemeği deneyimi. Rezervasyon için Müşterek.',
+  image = '/images/hero.jpg',
+  transparentHeader = false,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${SITE.tagline} · ${SITE.city}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://restoran.demo.dijifa.com');
+const ogImage = new URL(image, Astro.site ?? 'https://restoran.demo.dijifa.com');
+---
+
+<!doctype html>
+<html lang="tr" class="no-js scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#1a1a1a" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Restoran yapısal verisi -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Restaurant',
+      name: SITE.name,
+      description,
+      servesCuisine: 'Modern Anadolu / Türk Mutfağı',
+      priceRange: '₺₺₺',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Kemankeş Caddesi No. 41',
+        addressLocality: 'Karaköy, Beyoğlu',
+        addressRegion: 'İstanbul',
+        addressCountry: 'TR',
+      },
+      telephone: SITE.phone,
+      url: 'https://' + SITE.domain,
+      acceptsReservations: 'True',
+    })} />
+  </head>
+  <body>
+    <a href="#icerik" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-copper focus:px-4 focus:py-2 focus:text-ink-900">İçeriğe geç</a>
+    <Header transparent={transparentHeader} />
+    <main id="icerik">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import { initMotion } from '../scripts/animations';
+      initMotion();
+    </script>
+  </body>
+</html>
